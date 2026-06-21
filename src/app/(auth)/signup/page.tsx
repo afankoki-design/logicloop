@@ -3,11 +3,18 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
+import { useRouter } from "next/navigation";
 import { Cpu, Mail, Lock, User, Briefcase } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 
 export default function SignupPage() {
   const [role, setRole] = useState<"client" | "candidate">("client");
+  const router = useRouter();
+
+  const handleSignup = (e: React.FormEvent) => {
+    e.preventDefault();
+    router.push("/onboarding");
+  };
 
   return (
     <div className="min-h-[80vh] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
@@ -47,7 +54,7 @@ export default function SignupPage() {
               </button>
             </div>
 
-            <form className="space-y-5" onSubmit={(e) => e.preventDefault()}>
+            <form className="space-y-5" onSubmit={handleSignup}>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
                   <label className="block text-sm font-medium text-slate-300 mb-2">First Name</label>
