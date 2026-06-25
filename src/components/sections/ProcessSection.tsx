@@ -6,20 +6,20 @@ import { Search, PenTool, Code, Rocket, HeadphonesIcon } from "lucide-react";
 
 export function ProcessSection() {
   const steps = [
-    { title: "Discovery", description: "We analyze your current workflows and identify automation opportunities.", icon: <Search className="w-6 h-6 text-white" /> },
-    { title: "Strategy", description: "Designing a custom blueprint for your AI and automation architecture.", icon: <PenTool className="w-6 h-6 text-white" /> },
-    { title: "Development", description: "Building, integrating, and training the AI agents and workflows.", icon: <Code className="w-6 h-6 text-white" /> },
-    { title: "Deployment", description: "Testing and rolling out the automated systems into your live environment.", icon: <Rocket className="w-6 h-6 text-white" /> },
-    { title: "Support", description: "Continuous monitoring, maintenance, and optimization.", icon: <HeadphonesIcon className="w-6 h-6 text-white" /> },
+    { title: "Upload Resume", description: "Drop in your CV or paste text. Our AI instantly parses your skills, experience, and projects.", icon: <Search className="w-6 h-6 text-white" /> },
+    { title: "AI Builds Portfolio", description: "In seconds, LogicLoop generates a beautiful, responsive portfolio tailored to your unique profile.", icon: <PenTool className="w-6 h-6 text-white" /> },
+    { title: "AI Matches Jobs", description: "Our semantic engine scans thousands of live listings to surface roles that perfectly match your skills.", icon: <Code className="w-6 h-6 text-white" /> },
+    { title: "Apply & Track", description: "Apply with one click and track every application, interview, and follow-up from your smart dashboard.", icon: <Rocket className="w-6 h-6 text-white" /> },
+    { title: "Get Hired", description: "Use AI interview prep, cover letter generation, and salary insights to seal the deal.", icon: <HeadphonesIcon className="w-6 h-6 text-white" /> },
   ];
 
   return (
     <section className="py-24 bg-slate-900/30">
       <div className="container mx-auto px-4 md:px-6">
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-3xl md:text-5xl font-bold mb-6">How It Works</h2>
+          <h2 className="text-3xl md:text-5xl font-bold mb-6">How LogicLoop Works</h2>
           <p className="text-slate-400 text-lg">
-            A proven, frictionless process from initial concept to full-scale deployment.
+            From resume to hired — our AI handles every step of the journey seamlessly.
           </p>
         </div>
 

@@ -4,16 +4,48 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { useRouter } from "next/navigation";
-import { Cpu, Mail, Lock, User, Briefcase } from "lucide-react";
+import { createClient } from "@/utils/supabase/client";
+import { Cpu, Mail, Lock, User, Briefcase, AlertCircle, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 
 export default function SignupPage() {
   const [role, setRole] = useState<"client" | "candidate">("client");
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState(false);
+  
   const router = useRouter();
+  const supabase = createClient();
 
-  const handleSignup = (e: React.FormEvent) => {
+  const handleSignup = async (e: React.FormEvent) => {
     e.preventDefault();
-    router.push("/onboarding");
+    setError(null);
+    setIsLoading(true);
+
+    try {
+      const { data, error: signUpError } = await supabase.auth.signUp({
+        email,
+        password,
+        options: {
+          data: {
+            first_name: firstName,
+            last_name: lastName,
+            role: role,
+          }
+        }
+      });
+
+      if (signUpError) throw signUpError;
+      
+      router.push("/onboarding");
+    } catch (err: any) {
+      setError(err.message || "Failed to create account. Please try again.");
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -37,6 +69,13 @@ export default function SignupPage() {
             <p className="text-center text-slate-400 mb-8">
               Join LogicLoop to automate your business or find your next role.
             </p>
+
+            {error && (
+              <div className="mb-6 p-4 rounded-xl bg-red-500/10 border border-red-500/20 flex items-start">
+                <AlertCircle className="w-5 h-5 text-red-400 mt-0.5 mr-3 shrink-0" />
+                <p className="text-sm text-red-400">{error}</p>
+              </div>
+            )}
 
             {/* Role Toggle */}
             <div className="flex p-1 mb-8 bg-slate-950 rounded-xl border border-slate-800">
@@ -62,7 +101,7 @@ export default function SignupPage() {
                     <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                       <User className="h-5 w-5 text-slate-500" />
                     </div>
-                    <input type="text" required className="block w-full pl-10 pr-3 py-3 border border-slate-700 rounded-xl bg-slate-950 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500" placeholder="Jane" />
+                    <input type="text" required value={firstName} onChange={(e) => setFirstName(e.target.value)} className="block w-full pl-10 pr-3 py-3 border border-slate-700 rounded-xl bg-slate-950 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500" placeholder="Jane" />
                   </div>
                 </div>
                 <div>
@@ -71,7 +110,7 @@ export default function SignupPage() {
                     <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                       <User className="h-5 w-5 text-slate-500" />
                     </div>
-                    <input type="text" required className="block w-full pl-10 pr-3 py-3 border border-slate-700 rounded-xl bg-slate-950 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500" placeholder="Doe" />
+                    <input type="text" required value={lastName} onChange={(e) => setLastName(e.target.value)} className="block w-full pl-10 pr-3 py-3 border border-slate-700 rounded-xl bg-slate-950 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500" placeholder="Doe" />
                   </div>
                 </div>
               </div>
@@ -94,7 +133,7 @@ export default function SignupPage() {
                   <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                     <Mail className="h-5 w-5 text-slate-500" />
                   </div>
-                  <input type="email" required className="block w-full pl-10 pr-3 py-3 border border-slate-700 rounded-xl bg-slate-950 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500" placeholder="jane@example.com" />
+                  <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className="block w-full pl-10 pr-3 py-3 border border-slate-700 rounded-xl bg-slate-950 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500" placeholder="jane@example.com" />
                 </div>
               </div>
 
@@ -104,7 +143,7 @@ export default function SignupPage() {
                   <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                     <Lock className="h-5 w-5 text-slate-500" />
                   </div>
-                  <input type="password" required className="block w-full pl-10 pr-3 py-3 border border-slate-700 rounded-xl bg-slate-950 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500" placeholder="••••••••" />
+                  <input type="password" required value={password} onChange={(e) => setPassword(e.target.value)} className="block w-full pl-10 pr-3 py-3 border border-slate-700 rounded-xl bg-slate-950 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500" placeholder="••••••••" />
                 </div>
                 <div className="mt-2 text-xs text-slate-500">Password must be at least 8 characters and include a number and a special character.</div>
               </div>
@@ -129,8 +168,13 @@ export default function SignupPage() {
               </div>
 
               <div className="pt-2">
-                <Button variant="primary" className="w-full h-12 text-lg">
-                  Create Account
+                <Button variant="primary" className="w-full h-12 text-lg" disabled={isLoading}>
+                  {isLoading ? (
+                    <span className="flex items-center justify-center">
+                      <Loader2 className="w-5 h-5 animate-spin mr-2" />
+                      Creating Account...
+                    </span>
+                  ) : "Create Account"}
                 </Button>
               </div>
             </form>

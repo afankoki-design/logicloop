@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { Card } from "@/components/ui/Card";
 import { ArrowRight, BarChart3, Clock, Zap } from "lucide-react";
 import Link from "next/link";
+import { Button } from "@/components/ui/Button";
 
 export default function PortfolioPage() {
   const projects = [
@@ -44,10 +45,15 @@ export default function PortfolioPage() {
     <div className="pt-24 pb-24 min-h-screen bg-slate-950">
       <div className="container mx-auto px-4 md:px-6">
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <h1 className="text-4xl md:text-6xl font-extrabold mb-6">Our Portfolio</h1>
-          <p className="text-xl text-slate-400">
-            Real-world automation systems driving measurable results for our clients.
+          <h1 className="text-4xl md:text-6xl font-extrabold mb-6">AI Portfolio Templates</h1>
+          <p className="text-xl text-slate-400 mb-8">
+            Explore beautiful, responsive portfolios generated instantly by our AI. Find your style and build yours today.
           </p>
+          <Link href="/portfolio/builder">
+            <Button size="lg" className="gap-2">
+              <Zap className="w-4 h-4" /> Start AI Builder
+            </Button>
+          </Link>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">

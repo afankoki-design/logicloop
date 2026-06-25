@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { ChatWidget } from "@/components/ui/ChatWidget";
 import "./globals.css";
 
 const inter = Inter({
@@ -10,8 +11,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "LogicLoop | Automate Smarter",
-  description: "Transforming Businesses Through Intelligent AI Automation",
+  title: "LogicLoop | AI-Powered Portfolio & Career Platform",
+  description: "Build stunning portfolios instantly, get AI job matches, and automate your career progression with LogicLoop.",
 };
 
 import { ThemeProvider } from "@/components/theme-provider";
@@ -32,6 +33,7 @@ export default function RootLayout({
           <Navbar />
           <main className="flex-grow pt-20">{children}</main>
           <Footer />
+          <ChatWidget />
         </ThemeProvider>
       </body>
     </html>

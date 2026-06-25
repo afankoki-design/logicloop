@@ -9,32 +9,40 @@ import { Button } from "../ui/Button";
 export function PricingSection() {
   const plans = [
     {
-      name: "Starter",
-      price: "$299–$999",
-      description: "Perfect for small businesses looking to automate a single workflow.",
-      features: ["Single automation setup", "Basic chatbot integration", "Email support", "1 workflow revision"],
+      name: "Free",
+      price: "$0",
+      period: "forever",
+      description: "Get started with AI-powered tools at no cost.",
+      features: ["1 AI Portfolio", "5 Job Applications/mo", "Basic Resume Analyzer", "Community Support"],
       highlight: false,
+      cta: "Get Started Free",
     },
     {
-      name: "Growth",
-      price: "$999–$2,999",
-      description: "For growing teams needing multiple workflows and complex integrations.",
-      features: ["Multiple workflows", "Advanced CRM integrations", "Custom AI agent", "Priority support", "Monthly performance report"],
+      name: "Basic",
+      price: "$19",
+      period: "/ month",
+      description: "For active job seekers who need a competitive edge.",
+      features: ["3 AI Portfolios", "Unlimited Applications", "AI Resume Analyzer", "Job Match Score", "Email Support"],
+      highlight: false,
+      cta: "Start Basic",
+    },
+    {
+      name: "Pro",
+      price: "$49",
+      period: "/ month",
+      description: "Everything you need to stand out and land your dream role.",
+      features: ["Unlimited Portfolios", "Priority AI Job Matching", "AI Cover Letter Writer", "Interview Prep AI", "Custom Domain", "Priority Support"],
       highlight: true,
-    },
-    {
-      name: "Business",
-      price: "$2,999–$7,999",
-      description: "Comprehensive automation across departments with tailored AI agents.",
-      features: ["AI agents + CRM automation", "Unlimited workflows", "Dedicated account manager", "Custom dashboard", "24/7 technical support"],
-      highlight: false,
+      cta: "Go Pro",
     },
     {
       name: "Enterprise",
       price: "Custom",
-      description: "Full business automation ecosystem designed for enterprise scale.",
-      features: ["Full business ecosystem", "On-premise deployment options", "Custom LLM fine-tuning", "SLA guarantees", "Weekly strategy calls"],
+      period: "",
+      description: "For teams, agencies, and HR departments at scale.",
+      features: ["Team Management", "Bulk Resume Screening", "ATS Integration", "Custom AI Training", "SLA Guarantee", "Dedicated Account Manager"],
       highlight: false,
+      cta: "Contact Sales",
     },
   ];
 
@@ -45,9 +53,9 @@ export function PricingSection() {
 
       <div className="container mx-auto px-4 md:px-6 relative z-10">
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-3xl md:text-5xl font-bold mb-6">Transparent Pricing</h2>
+          <h2 className="text-3xl md:text-5xl font-bold mb-6">Simple, Transparent Pricing</h2>
           <p className="text-slate-400 text-lg">
-            Invest in systems that generate exponential ROI. Choose a plan that fits your current needs and scale seamlessly.
+            Start free and upgrade as your career grows. No hidden fees, cancel anytime.
           </p>
         </div>
 
@@ -59,24 +67,28 @@ export function PricingSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
+              whileHover={{ y: -6 }}
             >
-              <Card className={`h-full flex flex-col ${plan.highlight ? 'border-brand-500 shadow-brand-500/20 shadow-2xl relative' : ''}`}>
+              <Card className={`h-full flex flex-col ${plan.highlight ? 'border-brand-500 shadow-brand-500/20 shadow-2xl relative bg-gradient-to-b from-brand-950/30 to-slate-900' : ''}`}>
                 {plan.highlight && (
-                  <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-gradient-to-r from-brand-500 to-accent-500 text-white px-4 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
+                  <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-gradient-to-r from-brand-500 to-accent-500 text-white px-4 py-1 rounded-full text-xs font-bold uppercase tracking-wider shadow-lg">
                     Most Popular
                   </div>
                 )}
                 <div className="mb-6">
                   <h3 className="text-2xl font-bold text-white mb-2">{plan.name}</h3>
-                  <div className="text-xl font-semibold text-brand-400 mb-4">{plan.price}</div>
+                  <div className="flex items-baseline gap-1 mb-1">
+                    <span className="text-3xl font-extrabold text-brand-400">{plan.price}</span>
+                    <span className="text-slate-500 text-sm">{plan.period}</span>
+                  </div>
                   <p className="text-slate-400 text-sm">{plan.description}</p>
                 </div>
                 
                 <div className="flex-grow">
-                  <ul className="space-y-4 mb-8">
+                  <ul className="space-y-3 mb-8">
                     {plan.features.map((feature, fIndex) => (
                       <li key={fIndex} className="flex items-start gap-3">
-                        <Check className="w-5 h-5 text-brand-500 shrink-0" />
+                        <Check className="w-4 h-4 text-brand-500 shrink-0 mt-0.5" />
                         <span className="text-slate-300 text-sm">{feature}</span>
                       </li>
                     ))}
@@ -84,7 +96,7 @@ export function PricingSection() {
                 </div>
                 
                 <Button variant={plan.highlight ? "primary" : "outline"} className="w-full">
-                  {plan.name === "Enterprise" ? "Contact Sales" : "Get Started"}
+                  {plan.cta}
                 </Button>
               </Card>
             </motion.div>
@@ -94,3 +106,4 @@ export function PricingSection() {
     </section>
   );
 }
+

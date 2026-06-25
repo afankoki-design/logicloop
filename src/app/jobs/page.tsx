@@ -7,23 +7,27 @@ import { Button } from "@/components/ui/Button";
 import { Search, MapPin, Briefcase, DollarSign } from "lucide-react";
 import Link from "next/link";
 
+import { JOBS_DATA } from "@/utils/jobs";
+
 export default function JobsPage() {
   const [searchTerm, setSearchTerm] = useState("");
 
-  const jobs = [
-    { id: 1, title: "Senior AI Engineer", department: "Engineering", location: "Remote", type: "Full-Time", salary: "$140k - $180k" },
-    { id: 2, title: "Automation Architect", department: "Solutions", location: "New York, NY", type: "Full-Time", salary: "$130k - $160k" },
-    { id: 3, title: "Product Manager (AI Agents)", department: "Product", location: "San Francisco, CA", type: "Full-Time", salary: "$150k - $190k" },
-    { id: 4, title: "Python Developer", department: "Engineering", location: "Remote", type: "Contract", salary: "$80 - $120 / hr" },
-  ];
+  const jobs = JOBS_DATA;
 
   return (
     <div className="pt-24 pb-24 min-h-screen bg-slate-950">
       <div className="container mx-auto px-4 md:px-6">
         <div className="text-center max-w-3xl mx-auto mb-12">
-          <h1 className="text-4xl md:text-6xl font-extrabold mb-6">Join LogicLoop</h1>
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-sm font-medium mb-6">
+            <span className="relative flex h-3 w-3">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-3 w-3 bg-blue-500"></span>
+            </span>
+            AI Job Matching Active
+          </div>
+          <h1 className="text-4xl md:text-6xl font-extrabold mb-6">Find Your Next Big Role</h1>
           <p className="text-xl text-slate-400">
-            Help us build the autonomous systems of tomorrow. We are looking for top-tier talent in AI, engineering, and automation.
+            Let our AI matching engine connect your skills and portfolio with thousands of curated tech opportunities.
           </p>
         </div>
 
