@@ -29,7 +29,7 @@ interface GeneratedPortfolioData {
 
 // ─── Animation Variants ───────────────────────────────────────────────────────
 
-const fadeUp = {
+const fadeUp: any = {
   hidden: { opacity: 0, y: 28 },
   visible: (i = 0) => ({
     opacity: 1,
@@ -38,7 +38,7 @@ const fadeUp = {
   }),
 };
 
-const scaleIn = {
+const scaleIn: any = {
   hidden: { opacity: 0, scale: 0.92 },
   visible: (i = 0) => ({
     opacity: 1,
